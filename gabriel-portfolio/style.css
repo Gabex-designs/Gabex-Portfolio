@@ -267,3 +267,5 @@ footer.site{border-top:1px solid var(--line);padding-block:56px 40px;background:
 .chip img{display:block;width:34px;height:34px}
 .case-card .thumbs.two{grid-template-columns:1fr 1fr}
 .strip.two{grid-template-columns:1fr 1fr;max-width:720px}
+.gallery.ordered{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gallery.ordered button{margin:0}
