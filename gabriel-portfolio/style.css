@@ -262,3 +262,6 @@ footer.site{border-top:1px solid var(--line);padding-block:56px 40px;background:
 #top.on{opacity:1;pointer-events:auto}
 :root[data-theme="light"] #top{border-color:var(--blue);color:var(--blue)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.lg{height:58px;width:min(150px,70%);background:var(--txt);-webkit-mask:var(--m) left center/contain no-repeat;mask:var(--m) left center/contain no-repeat;opacity:.9}
+.chip{display:grid;place-items:center;padding:12px;border-radius:18px}
+.chip img{display:block;width:34px;height:34px}
