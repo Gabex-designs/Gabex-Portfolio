@@ -49,3 +49,30 @@
     $$('.gallery [data-k]').forEach(function(el){el.style.display=(k==='all'||el.getAttribute('data-k')===k)?'':'none'});
   })});
 })();
+
+/* Contact brief: email it to Gabriel instantly, keep a Netlify copy */
+(function(){
+  var f=document.querySelector('form[name="contact"]'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    var mail=f.getAttribute('data-mail'); if(!mail||!window.fetch) return;
+    e.preventDefault();
+    var btn=f.querySelector('button[type=submit]'), old=btn.textContent;
+    btn.disabled=true; btn.textContent='Sending...';
+    var fd=new FormData(f);
+    var data={}; fd.forEach(function(v,k){ if(k!=='form-name'&&k!=='bot-field') data[k]=v; });
+    if(fd.get('bot-field')){ location.href='thanks.html'; return; }
+    data._subject='New project brief from '+(data.name||'a client')+(data.brand?' ('+data.brand+')':'');
+    data._replyto=data.email; data._captcha='false'; data._template='table';
+    var netlify=fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams(fd).toString()}).catch(function(){});
+    var email=fetch('https://formsubmit.co/ajax/'+mail,{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json();});
+    Promise.all([email,netlify]).then(function(res){
+      if(res[0]&&(res[0].success===true||res[0].success==='true')){ location.href='thanks.html'; }
+      else throw new Error('mail');
+    }).catch(function(){
+      netlify.then(function(){ location.href='thanks.html'; });
+    });
+  });
+})();
